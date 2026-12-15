@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
+import { FEEDBACK_URL } from '../api.js'
 import './MessageBubble.css'
-
-const FEEDBACK_URL = `http://${window.location.hostname}:8000/feedback`
 
 /**
  * Normaliza o texto markdown para garantir que listas com hífen ou números

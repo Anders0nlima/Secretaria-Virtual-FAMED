@@ -66,3 +66,12 @@ backend/data/email_raw/
 backend/data/emails_anonymized*
 backend/data/email_inventory_report*
 backend/data/feedback*.jsonl
+
+# Certificados SSL e chaves privadas (nunca enviar para o Git)
+ssl/
+*.key
+*.crt
+*.cer
+*.pem
+*.pfx
+*.p12

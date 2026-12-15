@@ -2,9 +2,8 @@ import { useState, useRef, useEffect } from 'react'
 import MessageBubble from './MessageBubble.jsx'
 import ChatInput from './ChatInput.jsx'
 import famedLogo from '../assets/logo_Famed.png'
+import { CHAT_URL } from '../api.js'
 import './ChatWindow.css'
-
-const API_URL = `http://${window.location.hostname}:8000/chat`
 
 const WELCOME_MESSAGE = {
   role: 'assistant',
@@ -51,7 +50,7 @@ export default function ChatWindow({ onClose }) {
     setIsLoading(true)
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
