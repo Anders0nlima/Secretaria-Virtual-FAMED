@@ -134,16 +134,51 @@ def _sanitize_rewritten_output(raw_output: str, fallback: str) -> str:
     return text
 
 
+def needs_llm_rewrite(question: str, valid_history: list[dict]) -> bool:
+    """
+    Decide se a pergunta precisa de reescrita com LLM usando o histórico.
+    Em VMs com CPU apenas, evitar chamar o LLM reescritor quando a pergunta já é
+    autossuficiente economiza ~15-25s por turno sem perder a qualidade multi-turno.
+    """
+    if not valid_history:
+        return False
+
+    clean_q = clean_user_message(question)
+    norm_q = normalize_text(clean_q)
+
+    # Sinais fortes de continuidade ou referência anafórica -> precisa do reescritor
+    if re.search(
+        r"\b(dele|dela|deles|delas|disso|desse|dessa|desses|dessas|disto|nisso|nesse|nessa|nisto|deste|desta|o mesmo|a mesma)\b",
+        norm_q,
+    ):
+        return True
+
+    if re.match(
+        r"^(e|mas e|e se|e no caso|e quanto|e como|e qual|e quem|e onde|e quando|e para|e amanha|e hoje|ainda)\b",
+        norm_q,
+    ):
+        return True
+
+    # Se já identificou explicitamente um domínio claro e não tem anáfora, é autossuficiente
+    if detect_domain(clean_q) is not None and len(norm_q.split()) >= 2:
+        return False
+
+    # Perguntas curtas sem domínio claro (ex: "qual o prazo?", "quais documentos?", "como funciona?")
+    if len(norm_q.split()) <= 6:
+        return True
+
+    return False
+
+
 def rewrite_question_with_llm(question: str, history: list[dict] | None, llm) -> str:
     """
     Reescreve a pergunta do usuário em uma consulta independente usando o LLM
-    quando existe histórico válido. Se não houver histórico ou ocorrer falha,
-    retorna a pergunta limpa original.
+    apenas quando existe histórico válido E a pergunta depende do contexto anterior.
     """
     clean_q = clean_user_message(question)
     valid_history = filter_valid_history(history)
 
-    if not valid_history or llm is None:
+    if not needs_llm_rewrite(clean_q, valid_history) or llm is None:
         return clean_q
 
     hist_lines = []

@@ -141,23 +141,40 @@ def get_rewriter_llm() -> ChatOllama:
         base_url=settings.ollama_base_url,
         temperature=0.0,
         num_ctx=4096,
-        num_predict=96,
+        num_predict=80,
     )
 
 
 @lru_cache(maxsize=1)
 def get_answer_llm() -> ChatOllama:
-    """LLM principal para geração da resposta fundamentada no contexto recuperado."""
+    """
+    LLM principal para geração da resposta fundamentada no contexto recuperado.
+    Usa num_ctx=4096 igual ao rewriter para evitar realocação de cache KV no Ollama em CPU.
+    """
     return ChatOllama(
         model=settings.ollama_model,
         base_url=settings.ollama_base_url,
         temperature=0.0,
-        num_ctx=8192,
+        num_ctx=4096,
+        num_predict=512,
     )
 
 
+MAX_RAG_CONTEXT_CHARS = 3600
+
+
 def format_docs(docs: list) -> str:
-    return "\n\n---\n\n".join(doc.page_content for doc in docs)
+    parts = []
+    total = 0
+    for doc in docs:
+        chunk = doc.page_content.strip()
+        if not chunk:
+            continue
+        if parts and total + len(chunk) > MAX_RAG_CONTEXT_CHARS:
+            break
+        parts.append(chunk)
+        total += len(chunk)
+    return "\n\n---\n\n".join(parts)
 
 
 # ---------------------------------------------------------------------------

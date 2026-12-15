@@ -68,7 +68,7 @@ GREETING_ANSWER = (
 # ---------------------------------------------------------------------------
 
 @router.post("", response_model=ChatResponse)
-async def chat(request: ChatRequest):
+def chat(request: ChatRequest):
     """
     Recebe uma pergunta e histórico recente, retornando a resposta baseada
     no Calendário Acadêmico 2026, normas da FAMED/UFPA e Agenda Institucional.
