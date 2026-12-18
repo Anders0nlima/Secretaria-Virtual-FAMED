@@ -22,9 +22,9 @@ class Settings(BaseSettings):
     )
 
     # Caminhos (relativos ao BASE_DIR)
-    pdf_path: str = "data/Calendario_Academico_da_UFPA_2026.pdf"
+    pdf_path: str = "data/CalendarioAcadamico_da_UFPA _2027.pdf"
     chroma_path: str = "chroma_db"
-    chroma_collection: str = "calendario_2026"
+    chroma_collection: str = "calendario_2027"
 
     # Retriever
     retriever_k: int = 4

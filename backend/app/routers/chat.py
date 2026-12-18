@@ -71,7 +71,7 @@ GREETING_ANSWER = (
 def chat(request: ChatRequest):
     """
     Recebe uma pergunta e histórico recente, retornando a resposta baseada
-    no Calendário Acadêmico 2026, normas da FAMED/UFPA e Agenda Institucional.
+    no Calendário Acadêmico 2027, normas da FAMED/UFPA e Agenda Institucional.
     """
     # Agradecimentos imediatos
     if THANKS_PATTERN.match(request.message):

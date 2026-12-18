@@ -19,7 +19,7 @@ from langchain_core.documents import Document
 # ---------------------------------------------------------------------------
 BACKEND_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = BACKEND_DIR / "data"
-CALENDAR_MD = DATA_DIR / "calendario_2026_curado.md"
+CALENDAR_MD = DATA_DIR / "calendario_2027_curado.md"
 CURATED_DOCS_DIR = DATA_DIR / "documentos_curados"
 
 # ---------------------------------------------------------------------------
@@ -46,7 +46,7 @@ def extract_title_from_md(content: str, default_name: str) -> str:
 def load_curated_markdowns() -> list:
     """
     Carrega todos os arquivos Markdown curados:
-    - calendario_2026_curado.md
+    - calendario_2027_curado.md
     - backend/data/documentos_curados/*.md
     """
     all_md_files = []
@@ -75,7 +75,7 @@ def load_curated_markdowns() -> list:
 
         # Trata caso especial de identificacao amigavel do calendario
         if "calendario" in md_file.name.lower():
-            source_title = "Calendario Academico 2026 - UFPA"
+            source_title = "Calendario Academico 2027 - UFPA"
 
         docs = md_splitter.split_text(content)
 

@@ -241,9 +241,9 @@ DOMAINS = {
         "keywords": [
             "calendario", "feriado", "feriados", "recesso", "periodo letivo",
             "inicio das aulas", "termino das aulas", "fim das aulas",
-            "2026.1", "2026.2", "2026.3", "2026.4",
+            "2027.1", "2027.2", "2027.3", "2027.4",
         ],
-        "default_subject": "calendário acadêmico 2026",
+        "default_subject": "calendário acadêmico 2027",
     },
     "TCC": {
         "keywords": ["tcc", "trabalho de conclusao", "banca de tcc", "defesa de tcc"],

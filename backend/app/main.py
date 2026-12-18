@@ -7,7 +7,7 @@ from app.routers import chat, feedback
 
 app = FastAPI(
     title="Secretaria Virtual FAMED/UFPA",
-    description="API da Secretaria Virtual — Protótipo Piloto: Calendário Acadêmico 2026",
+    description="API da Secretaria Virtual — Calendário Acadêmico 2027 e Normas da FAMED/UFPA",
     version="0.1.0",
 )
 

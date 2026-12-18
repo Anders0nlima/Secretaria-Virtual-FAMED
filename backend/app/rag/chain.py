@@ -22,15 +22,15 @@ from app.rag.vectorstore import hybrid_retrieve
 # ---------------------------------------------------------------------------
 
 PERIODS = [
-    ("2026.1", date(2026, 1, 5),  date(2026, 3, 6)),
-    ("2026.2", date(2026, 3, 23), date(2026, 7, 23)),
-    ("2026.3", date(2026, 7, 1),  date(2026, 8, 28)),
-    ("2026.4", date(2026, 8, 24), date(2026, 12, 23)),
+    ("2027.1", date(2027, 1, 4),  date(2027, 3, 5)),
+    ("2027.2", date(2027, 3, 15), date(2027, 7, 14)),
+    ("2027.3", date(2027, 6, 28), date(2027, 8, 24)),
+    ("2027.4", date(2027, 8, 23), date(2027, 12, 23)),
 ]
 
 
 def get_active_period_code(today: date) -> str:
-    """Retorna o código do período ativo (ex: '2026.4'), ou string vazia se fora do calendário."""
+    """Retorna o código do período ativo (ex: '2027.1'), ou string vazia se fora do calendário."""
     active = [name for name, start, end in PERIODS if start <= today <= end]
     if len(active) == 1:
         return active[0]
@@ -43,6 +43,8 @@ def get_current_period_description(today: date) -> str:
     """Retorna descrição legível do período ativo para o prompt."""
     active = [name for name, start, end in PERIODS if start <= today <= end]
     if not active:
+        if today < PERIODS[0][1]:
+            return "Nenhum período letivo de 2027 está em aula hoje (o Período 2027.1 inicia em 04 de janeiro de 2027)."
         return "Nenhum período letivo está ativo nesta data."
     if len(active) == 1:
         return f"O período letivo ativo hoje é o {active[0]}."
@@ -118,7 +120,7 @@ REGRAS OBRIGATÓRIAS:
 "{FALLBACK_ANSWER}"
 4. CALENDÁRIO ACADÊMICO E DATAS:
    - Copie as datas exatamente como aparecem no contexto.
-   - Ao citar um período letivo (2026.1, 2026.2, 2026.3 ou 2026.4), informe sempre a data de início e a data de término das aulas.
+   - Ao citar um período letivo (2027.1, 2027.2, 2027.3 ou 2027.4), informe sempre a data de início e a data de término das aulas.
    - Se a pergunta mencionar "período atual", "esse período" ou "esse semestre", responda somente sobre o período letivo ativo hoje.
    - Em trancamento, diferencie: "Trancamento do Período Letivo Total" (feito pelo discente no SIGAA) vs. "Trancamento Administrativo" (automático pelo CIAC).
 5. AGENDA INSTITUCIONAL (GOOGLE AGENDA):

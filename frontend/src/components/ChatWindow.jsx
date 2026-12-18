@@ -8,7 +8,7 @@ import './ChatWindow.css'
 const WELCOME_MESSAGE = {
   role: 'assistant',
   content:
-    'Olá! Sou a Secretaria Virtual da FAMED/UFPA. Posso ajudar com dúvidas sobre o Calendário Acadêmico 2026, normas da faculdade, resoluções, TCC, formulários e agendamentos institucionais. Como posso ajudar você hoje?',
+    'Olá! Sou a Secretaria Virtual da FAMED/UFPA. Posso ajudar com dúvidas sobre o Calendário Acadêmico 2027, normas da faculdade, resoluções, TCC, formulários e agendamentos institucionais. Como posso ajudar você hoje?',
   sources: [],
 }
 
