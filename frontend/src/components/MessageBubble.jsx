@@ -4,8 +4,26 @@ import { FEEDBACK_URL } from '../api.js'
 import './MessageBubble.css'
 
 /**
+ * Converte URLs soltas (https://... ou dominios .ufpa.br/.gov.br) em links Markdown
+ * sem alterar links já formatados [texto](url) nem endereços de e-mail.
+ */
+function autolinkUrls(text) {
+  const tokenPattern =
+    /(\[[^\]]+\]\([^)]+\))|([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})|(https?:\/\/[^\s<>()]+)|((?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.(?:ufpa|gov)\.br(?:\/[^\s<>()]*)?)/gi
+
+  return text.replace(tokenPattern, (match, mdLink, email, fullUrl, bareDomain) => {
+    if (mdLink || email) return match
+    const raw = fullUrl || bareDomain
+    const trimmed = raw.replace(/[.,;:!?]+$/, '')
+    const trailing = raw.slice(trimmed.length)
+    const href = fullUrl ? trimmed : `https://${trimmed}`
+    return `[${trimmed}](${href})${trailing}`
+  })
+}
+
+/**
  * Normaliza o texto markdown para garantir que listas com hífen ou números
- * que tenham vindo em linha única recebam quebras de linha limpas.
+ * que tenham vindo em linha única recebam quebras de linha limpas, e links clicáveis.
  */
 function formatMarkdownContent(text) {
   if (!text) return ''
@@ -13,7 +31,7 @@ function formatMarkdownContent(text) {
   let formatted = text.replace(/([^\n])\s+-\s+([A-Z0-9À-Ú])/g, '$1\n- $2')
   // Converte passos numerados em linha única (' 1. Passo') para linhas separadas ('\n1. Passo')
   formatted = formatted.replace(/([^\n])\s+(\d+\.\s+)/g, '$1\n$2')
-  return formatted
+  return autolinkUrls(formatted)
 }
 
 export default function MessageBubble({
@@ -56,7 +74,15 @@ export default function MessageBubble({
       <div className={`bubble bubble--${role}`}>
         {role === 'assistant' ? (
           <div className="bubble-markdown">
-            <ReactMarkdown>{formatMarkdownContent(content)}</ReactMarkdown>
+            <ReactMarkdown
+              components={{
+                a: ({ node, ...props }) => (
+                  <a {...props} target="_blank" rel="noopener noreferrer" />
+                ),
+              }}
+            >
+              {formatMarkdownContent(content)}
+            </ReactMarkdown>
           </div>
         ) : (
           <p className="bubble-text-user">{content}</p>

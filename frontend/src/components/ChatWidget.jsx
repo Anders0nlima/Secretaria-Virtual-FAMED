@@ -1,14 +1,30 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import ChatWindow from './ChatWindow.jsx'
 import './ChatWidget.css'
 
-export default function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false)
+export default function ChatWidget({ isEmbed = false }) {
+  const [isOpen, setIsOpen] = useState(isEmbed)
+
+  const handleClose = () => {
+    if (isEmbed) {
+      window.parent?.postMessage({ type: 'sv-famed-close' }, '*')
+      return
+    }
+    setIsOpen(false)
+  }
+
+  if (isEmbed) {
+    return (
+      <div className="chat-widget chat-widget--embed">
+        <ChatWindow onClose={handleClose} isEmbed />
+      </div>
+    )
+  }
 
   return (
     <div className="chat-widget">
       {/* Janela de chat — visível quando isOpen === true */}
-      {isOpen && <ChatWindow onClose={() => setIsOpen(false)} />}
+      {isOpen && <ChatWindow onClose={handleClose} />}
 
       {/* Botão flutuante */}
       <button

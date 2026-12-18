@@ -12,6 +12,13 @@
   border: 1px solid rgba(0, 90, 43, 0.12);
 }
 
+.chat-window--embed {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+  animation: none;
+}
+
 @keyframes slideUp {
   from {
     opacity: 0;
@@ -39,21 +46,22 @@
 /* Botao de voltar (oculto no desktop por padrao, exibido no mobile) */
 .chat-window-back-btn {
   display: none;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: none;
+  border: none;
   color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 0.4rem 0.75rem;
-  border-radius: 20px;
+  opacity: 0.9;
+  padding: 0.4rem;
+  border-radius: 6px;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: center;
+  flex-shrink: 0;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: opacity 0.2s, background-color 0.2s;
 }
 
 .chat-window-back-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
 .chat-window-header-info {
@@ -217,12 +225,17 @@
   .chat-window-header {
     padding: 0.85rem 1rem;
     padding-top: max(0.85rem, env(safe-area-inset-top)); /* Safe area do iPhone / Android */
+    justify-content: flex-start;
     gap: 0.6rem;
   }
 
-  /* Exibe o botao de 'Voltar' com texto e seta evidente */
+  /* Exibe apenas a seta de retorno no mobile e oculta o botao X duplicado */
   .chat-window-back-btn {
     display: inline-flex;
+  }
+
+  .chat-window-close {
+    display: none;
   }
 
   .chat-window-title {

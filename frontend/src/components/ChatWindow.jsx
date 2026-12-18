@@ -12,7 +12,7 @@ const WELCOME_MESSAGE = {
   sources: [],
 }
 
-export default function ChatWindow({ onClose }) {
+export default function ChatWindow({ onClose, isEmbed = false }) {
   const [messages, setMessages] = useState([WELCOME_MESSAGE])
   const [isLoading, setIsLoading] = useState(false)
   const messagesEndRef = useRef(null)
@@ -85,7 +85,11 @@ export default function ChatWindow({ onClose }) {
   }
 
   return (
-    <div className="chat-window" role="dialog" aria-label="Secretaria Virtual FAMED/UFPA">
+    <div
+      className={`chat-window${isEmbed ? ' chat-window--embed' : ''}`}
+      role="dialog"
+      aria-label="Secretaria Virtual FAMED/UFPA"
+    >
       <div className="chat-window-header">
         {/* Botão de retorno visível em smartphones */}
         <button
@@ -94,10 +98,9 @@ export default function ChatWindow({ onClose }) {
           aria-label="Voltar para o site da FAMED"
           title="Voltar ao portal da FAMED"
         >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
-          <span className="chat-window-back-text">Voltar</span>
         </button>
 
         <div className="chat-window-header-info">
